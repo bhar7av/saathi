@@ -1,5 +1,7 @@
 # Saathi — a voice-first helper for older adults
 
+[![CI](https://github.com/bhar7av/saathi/actions/workflows/ci.yml/badge.svg)](https://github.com/bhar7av/saathi/actions/workflows/ci.yml)
+
 Saathi (साथी, "companion") is a simple voice companion for older adults who keep asking
 *"how do I do this?"* on their phone or computer.
 

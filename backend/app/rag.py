@@ -72,7 +72,7 @@ class RAGService:
             vectors = self.embeddings.embed([payload.get("text", "") for payload in history_payloads])
             points = [
                 {"id": str(uuid.uuid4()), "vector": vector, "payload": payload}
-                for payload, vector in zip(history_payloads, vectors)
+                for payload, vector in zip(history_payloads, vectors, strict=False)
             ]
             self.store.upsert(self.settings.history_collection, points)
         marker.write_text(current, encoding="utf-8")
@@ -96,7 +96,7 @@ class RAGService:
             [f"{chunk.title}\n{chunk.text}" for chunk in chunks]
         )
         points = []
-        for chunk, vector in zip(chunks, vectors):
+        for chunk, vector in zip(chunks, vectors, strict=False):
             point_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"saathi:{chunk.id}"))
             points.append(
                 {

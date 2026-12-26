@@ -101,7 +101,10 @@ async def voice(
     if not data:
         raise HTTPException(status_code=400, detail="No audio was received.")
     if len(data) > settings.max_audio_bytes:
-        raise HTTPException(status_code=413, detail="Audio clip is too long. Please keep it under 30 seconds.")
+        raise HTTPException(
+            status_code=413,
+            detail="Audio clip is too long. Please keep it under 30 seconds.",
+        )
 
     rag = _rag(request)
     try:

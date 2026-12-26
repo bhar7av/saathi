@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .knowledge import KnowledgeBase, extract_steps, extract_summary, tokenize
+from .knowledge import KnowledgeBase, extract_steps, extract_summary
 from .safety import (
     detect_emergency,
     detect_scam,
@@ -75,7 +75,9 @@ CLARIFY_RULES: list[dict[str, Any]] = [
             "video", "call", "photo", "picture", "message", "msg", "chat", "status",
             "group", "वीडियो", "कॉल", "फोटो", "तस्वीर", "संदेश", "मैसेज", "चैट", "ग्रुप",
         ],
-        "question_en": "What would you like to do on WhatsApp — send a message, make a call, or send a photo?",
+        "question_en": (
+            "What would you like to do on WhatsApp — send a message, make a call, or send a photo?"
+        ),
         "question_hi": "आप WhatsApp पर क्या करना चाहते हैं — संदेश भेजना, कॉल करना या फोटो भेजना?",
     },
     {
@@ -89,7 +91,9 @@ CLARIFY_RULES: list[dict[str, Any]] = [
             "camera", "call", "message", "अक्षर", "आवाज़", "वाई", "फोटो", "कैमरा",
             "कॉल", "संदेश",
         ],
-        "question_en": "What would you like help with on your phone — text size, volume, Wi-Fi, or something else?",
+        "question_en": (
+            "What would you like help with on your phone — text size, volume, Wi-Fi, or something else?"
+        ),
         "question_hi": "फोन में आपको किस चीज़ में मदद चाहिए — अक्षर बड़े करना, आवाज़, वाई-फाई या कुछ और?",
     },
 ]
@@ -187,7 +191,8 @@ class FallbackEngine:
                 return self._clarify(rule["question_en"], rule["question_hi"], language)
             if normalized in VAGUE_TEXTS:
                 return self._clarify(
-                    "What would you like help with? For example: WhatsApp, paying a bill, or a medicine reminder.",
+                    "What would you like help with? For example: WhatsApp, paying a bill, "
+                    "or a medicine reminder.",
                     "आपको किस चीज़ में मदद चाहिए? जैसे: WhatsApp, बिल भरना, या दवा की याद।",
                     language,
                 )

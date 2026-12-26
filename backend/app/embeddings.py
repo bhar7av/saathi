@@ -55,7 +55,7 @@ class HashEmbeddings(EmbeddingBackend):
         for text in texts:
             vector = [0.0] * self.dim
             tokens = TOKEN_RE.findall(text.lower())
-            features = tokens + [f"{a}_{b}" for a, b in zip(tokens, tokens[1:])]
+            features = tokens + [f"{a}_{b}" for a, b in zip(tokens, tokens[1:], strict=False)]
             for feature in features:
                 digest = hashlib.blake2b(feature.encode("utf-8"), digest_size=8).digest()
                 index = int.from_bytes(digest[:4], "little") % self.dim

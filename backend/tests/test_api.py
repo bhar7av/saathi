@@ -92,7 +92,11 @@ def test_safety_overrides():
     with TestClient(app) as client:
         emergency = client.post(
             "/api/chat",
-            json={"session_id": "test-safety-1", "text": "I have chest pain and cannot breathe", "language": "en"},
+            json={
+                "session_id": "test-safety-1",
+                "text": "I have chest pain and cannot breathe",
+                "language": "en",
+            },
         )
         assert emergency.status_code == 200
         emergency_body = emergency.json()
@@ -111,7 +115,11 @@ def test_safety_overrides():
 
         howto = client.post(
             "/api/chat",
-            json={"session_id": "test-safety-3", "text": "How do I save an emergency contact?", "language": "en"},
+            json={
+                "session_id": "test-safety-3",
+                "text": "How do I save an emergency contact?",
+                "language": "en",
+            },
         )
         assert howto.status_code == 200
         howto_body = howto.json()
@@ -186,7 +194,11 @@ def test_llm_clarification_and_invalid_json_fallback(monkeypatch):
         )
         second = client.post(
             "/api/chat",
-            json={"session_id": "test-llm-bad-json", "text": "How do I set a medicine reminder?", "language": "en"},
+            json={
+                "session_id": "test-llm-bad-json",
+                "text": "How do I set a medicine reminder?",
+                "language": "en",
+            },
         ).json()
         assert second["provider"] == "fallback"
         assert second["needs_clarification"] is False

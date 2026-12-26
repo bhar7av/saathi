@@ -1,0 +1,12 @@
+target-version = "py310"
+line-length = 110
+src = ["backend"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# B008: FastAPI declares dependencies as function-call defaults (File(...), Form(...)).
+ignore = ["B008"]
+
+[lint.per-file-ignores]
+# The system prompt is intentionally kept as long prose lines for readability.
+"backend/app/prompts.py" = ["E501"]

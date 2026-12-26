@@ -124,7 +124,9 @@ class KnowledgeBase:
             raw = path.read_text(encoding="utf-8")
             meta, body = _parse_frontmatter(raw)
             relative = path.relative_to(self.knowledge_dir).as_posix()
-            language = meta.get("language") or (path.parent.name if path.parent.name in ("en", "hi") else "en")
+            language = meta.get("language") or (
+                path.parent.name if path.parent.name in ("en", "hi") else "en"
+            )
             title = meta.get("title") or _title_from_body(body, path.stem.replace("-", " ").title())
             tags = [tag.strip() for tag in meta.get("tags", "").split(",") if tag.strip()]
             doc = KnowledgeDoc(
