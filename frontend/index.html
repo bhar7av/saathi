@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="Saathi is a voice-first, multilingual helper for older adults.">
+  <title>Saathi — Your voice helper</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#textInput">Skip to message box</a>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">सा</div>
+        <div>
+          <h1>Saathi</h1>
+          <p id="tagline">Your voice helper</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="statusPill" class="status-pill checking" role="status" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="statusText">Checking…</span>
+        </span>
+        <button id="newChatBtn" class="ghost-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span id="newChatLabel">New chat</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="toolbar" role="toolbar" aria-label="Language and display settings">
+      <label class="select-wrap" for="languageSelect">
+        <span id="languageLabel">Language</span>
+        <select id="languageSelect" aria-label="Language">
+          <option value="auto">Auto</option>
+          <option value="en">English</option>
+          <option value="hi">हिंदी</option>
+        </select>
+      </label>
+
+      <div class="font-controls" role="group" aria-label="Text size">
+        <button id="fontDown" class="tool-btn" type="button" aria-label="Smaller text">A−</button>
+        <button id="fontUp" class="tool-btn" type="button" aria-label="Bigger text">A+</button>
+      </div>
+
+      <label class="toggle" for="readAloudToggle">
+        <input id="readAloudToggle" type="checkbox" checked>
+        <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+        <span id="readAloudLabel">Read aloud</span>
+      </label>
+
+      <button id="stopSpeakBtn" class="text-btn" type="button" hidden>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+        <span id="stopSpeakLabel">Stop reading</span>
+      </button>
+    </div>
+
+    <main id="chat" class="chat" aria-live="polite" aria-label="Conversation">
+      <section id="welcome" class="welcome">
+        <div class="welcome-icon" aria-hidden="true">🙏</div>
+        <h2 id="welcomeTitle">Namaste, I am Saathi.</h2>
+        <p id="welcomeText">Tap the big microphone and ask me anything. I can help with WhatsApp, bills, medicine reminders, and more.</p>
+        <p class="welcome-hint" id="welcomeHint">You can speak in English or Hindi. I will ask a short question if I need more details.</p>
+        <div class="chips" id="quickChips" aria-label="Example questions">
+          <button class="chip" type="button" data-en="How do I make a WhatsApp video call?" data-hi="WhatsApp पर वीडियो कॉल कैसे करें?">How do I make a WhatsApp video call?</button>
+          <button class="chip" type="button" data-en="I want to pay a bill." data-hi="मुझे बिल भरना है।">I want to pay a bill.</button>
+          <button class="chip" type="button" data-en="I think someone is trying to scam me." data-hi="मुझे लगता है कोई मुझे धोखा दे रहा है।">I think someone is trying to scam me.</button>
+          <button class="chip" type="button" data-en="How do I set a medicine reminder?" data-hi="दवा की याद दिलाने वाला अलार्म कैसे सेट करें?">How do I set a medicine reminder?</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="composer-wrap">
+      <div id="listeningBanner" class="listening-banner" hidden>
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="listeningText">Listening… tap Stop when you finish.</span>
+      </div>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <button type="button" id="micBtn" class="mic-btn" aria-label="Tap and speak" aria-pressed="false">
+          <span class="mic-icon" aria-hidden="true">
+            <svg class="icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
+            <svg class="icon-stop" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
+          </span>
+          <span class="mic-label" id="micLabel">Tap &amp; speak</span>
+        </button>
+
+        <div class="input-row">
+          <label class="sr-only" for="textInput">Type your question</label>
+          <input id="textInput" name="text" type="text" maxlength="2000" placeholder="Or type your question here…" enterkeyhint="send" autocomplete="off">
+          <button type="submit" id="sendBtn" class="send-btn">
+            <span id="sendLabel">Send</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </form>
+
+      <p class="privacy-note" id="privacyNote">Your conversation is stored on your Saathi server. Never share your OTP or PIN.</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
