@@ -257,11 +257,16 @@ saathi/
 │   │   └── schemas.py       Pydantic request/response models
 │   ├── tests/               pytest suite (runs without Ollama/Docker)
 │   ├── Dockerfile
-│   └── requirements.txt
+│   ├── requirements.txt
+│   └── requirements-dev.txt
 ├── frontend/                PWA (HTML/CSS/JS, no build step)
 ├── knowledge/en, knowledge/hi
+├── .github/workflows/ci.yml CI: ruff, pytest (3.10/3.12), frontend checks
 ├── docker-compose.yml
+├── ruff.toml
 ├── .env.example
+├── CHANGELOG.md
+├── LICENSE
 └── README.md
 ```
 
