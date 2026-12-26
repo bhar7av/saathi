@@ -287,3 +287,7 @@ saathi/
 - **Knowledge is curated, not scraped.** Add trusted guides for the tasks your users
   actually ask about; do not ingest random web pages.
 - **Cloud fallback needs an API key.** Without one, local Ollama is the only LLM.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
